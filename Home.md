@@ -55,18 +55,18 @@ When the Filter or Env row is selected, the active A/B focus determines which in
 
 ## Connection table
 
-Each cell below is written **A / B**. A dash means that connection has no implemented effect for that cell. “Input” means an audio input; “cutoff”, “pitch” and similar terms describe control or modulation. Some functions require another connection, as explained after the table. The final **Output** column lists the A and B connections from each source to the output; scroll horizontally to see it on a narrow display.
+Each cell is **A / B**. A dash means no implemented effect. **In** = audio input, **PM** = phase modulation, **RM** = ring modulation, **WS** = waveshaping, **WF** = wavefolding, **CF** = cutoff follow/modulation, **PT** = pitch tracking, **AT** = aftertouch, **MW** = mod wheel, **Vel** = velocity, **Expr** = expression, **D/R** = decay/release. F1/F2 and E1/E2 mean Filter 1/2 and Env 1/2. See the details below for special routes.
 
-| Source ↓ / destination → | Osc 1 | Osc 2 | Osc 3 | Filter 1 | Filter 2 | Env 1 | Env 2 | Output |
+| From ↓ / To → | Osc 1 | Osc 2 | Osc 3 | Filt 1 | Filt 2 | Env 1 | Env 2 | Out |
 |---|---|---|---|---|---|---|---|---|
-| Keyboard / MIDI | Pitch / velocity | Pitch / velocity | Pitch / velocity and expression | Pitch tracking / aftertouch and mod wheel | Pitch tracking / aftertouch | Trigger and level / velocity | Trigger and level / velocity | Trigger impulse / expression gain |
-| Osc 1 | Phase mod / ring mod | Phase mod / waveshaping | Phase mod / wavefold | Input / cutoff | Input / cutoff | Input / attack time | Input / pitch-tracking enable | Input / delay time |
-| Osc 2 | Phase mod / ring mod | Phase mod / waveshaping | Phase mod / wavefold | Input / cutoff | Input / cutoff | Input / sustain | Input / pitch-tracking enable and decay/release | Input / amplitude mod |
-| Osc 3 | Phase mod / ring mod | Phase mod / waveshaping | Phase mod / wavefold | Input / cutoff | Input / cutoff | Input / decay/release | Input / pitch-tracking enable and cycle trigger | Input / pan |
-| Filter | Filter 1 phase mod / Filter 2 phase and ring mod | Filter 1 phase mod / Filter 2 phase and ring mod | Filter 1 phase mod / Filter 2 phase and ring mod | Filter 1 feedback / Filter 1 into Filter 2 | Filter 2 into Filter 1 / Filter 2 feedback | Filter 1 input / Filter 2 input | Filter 1 input / Filter 2 input | Filter 1 input / Filter 2 input |
-| Env | Env 1 pitch / Env 2 phase-mod depth | Env 1 pitch / Env 2 shape depth | Env 1 pitch / Env 2 fold depth | Env 1 audio / Env 1 cutoff follow | Env 2 audio / Env 2 cutoff follow | Env 1 loop / Env 2 input | Env 1 input / Env 2 loop | Env 1 input / Env 2 input |
-| X (bipolar) | Pitch / phase-mod depth | Pitch / — | Pitch / — | Cutoff / — | Cutoff / — | Attack time / decay-release time | Attack time / decay-release time | Pan / — |
-| Y (bipolar) | Volume / — | Volume / — | Volume / — | Resonance / — | Resonance / — | Sustain / velocity depth | Sustain / velocity depth | Volume / reverb |
+| Kbd/MIDI | Pitch / Vel | Pitch / Vel | Pitch / Vel+Expr | PT / AT+MW | PT / AT | Gate+level / Vel | Gate+level / Vel | Impulse / Expr |
+| Osc 1 | PM / RM | PM / WS | PM / WF | In / CF | In / CF | In / Attack | In / PT | In / Delay |
+| Osc 2 | PM / RM | PM / WS | PM / WF | In / CF | In / CF | In / Sustain | In / PT+D/R | In / Amp mod |
+| Osc 3 | PM / RM | PM / WS | PM / WF | In / CF | In / CF | In / D/R | In / PT+Trigger | In / Pan |
+| Filter | F1 PM / F2 PM+RM | F1 PM / F2 PM+RM | F1 PM / F2 PM+RM | F1→F1 / F1→F2 | F2→F1 / F2→F2 | F1 In / F2 In | F1 In / F2 In | F1 In / F2 In |
+| Env | E1 Pitch / E2 PM | E1 Pitch / E2 WS | E1 Pitch / E2 WF | E1 In / E1 CF | E2 In / E2 CF | E1 Loop / E2 In | E1 In / E2 Loop | E1 In / E2 In |
+| X (±) | Pitch / PM depth | Pitch / — | Pitch / — | Cutoff / — | Cutoff / — | Attack / D/R | Attack / D/R | Pan / — |
+| Y (±) | Volume / — | Volume / — | Volume / — | Res / — | Res / — | Sustain / Vel depth | Sustain / Vel depth | Volume / Reverb |
 
 ### Important details
 
