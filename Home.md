@@ -1,6 +1,6 @@
 # Matrix Synth User Manual
 
-Matrix Synth is a digital synthesizer that runs on the sProject PCB powered by an ESP32 microcontroller. The EMS VCS3 inspired its synthesis architecture, use of a grid matrix for patching, and somewhat gritty sound. It has three oscillators, two filters, two envelopes, delay and reverb. A virtual patch matrix lets you choose how these elements interact. Connections can carry either audio signals or modulation amounts, and some matrix cells have special control functions (see the table below). You can play it using the seven touch pads on the sProject PCB or with a MIDI keyboard. Via MIDI it will respond to aftertouch, pitch and mod wheel controls.
+Matrix Synth is a monophonic digital synthesizer that runs on the sProject PCB powered by an ESP32 microcontroller. The EMS VCS3 inspired its synthesis architecture, use of a grid matrix for patching, and somewhat gritty sound. It has three oscillators, two filters, two envelopes, delay and reverb. A virtual patch matrix lets you choose how these elements interact. Connections can carry either audio signals or modulation amounts, and some matrix cells have special control functions (see the table below). You can play it using the seven touch pads on the sProject PCB or with a MIDI keyboard. Via MIDI it will respond to aftertouch, pitch and mod wheel controls.
 
 ## Getting started
 
