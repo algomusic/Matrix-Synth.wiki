@@ -29,6 +29,8 @@ When both are active, the selected A or B connection determines which level dial
 
 The matrix cursor updates while you turn. The element names and parameter bars for the current source and destination are displayed at either the bottom or top of the display and update after movement pauses briefly. The displayed process abbreviations shown between source and destination parameters, e.g., PI for Pitch, are a guide to the current connection's function; consult the table below for the various cell behaviours.
 
+The matrix allows flexible patching, which can result in multiple signals sent to the same location, so care is required around gain staging to manage distortion or excessive modulation ranges.
+
 ## The seven dials
 
 | Dial | Function |
