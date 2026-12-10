@@ -1,14 +1,15 @@
 # Matrix Synth User Manual
 
-Matrix Synth is a digital synthesizer that runs on the sProject PCB powered by the ESP32 microcontroller. It is inspired by the EMS VCS3 in synthesis archecture, use of a grid matrix for patching, and a somewhat gritty sound. It has three oscillators, two filters, two envelopes, delay and reverb. A virtual patch matrix lets you choose how these elements interact. Connections can be either audio signal or modulation amount and some matrix cells have special control functions (see the table below). You can play it using the seven touch pads on ht e sProject PCB or with a MIDI keyboard. Via MIDI it will respond to aftertouch, pitch and mod wheel controls.
+Matrix Synth is a digital synthesizer that runs on the sProject PCB powered by an ESP32 microcontroller. It is inspired by the EMS VCS3 in synthesis archecture, use of a grid matrix for patching, and a somewhat gritty sound. It has three oscillators, two filters, two envelopes, delay and reverb. A virtual patch matrix lets you choose how these elements interact. Connections can be either audio signal or modulation amount, and some matrix cells have special control functions (see the table below). You can play it using the seven touch pads on the sProject PCB or with a MIDI keyboard. Via MIDI it will respond to aftertouch, pitch and mod wheel controls.
 
 ## Getting started
 
-1. Connect the stereo audio output to your mixer, headphones amplifier, or other listening equipment. Start with the listening level low.
-2. Power on the synth. Leave the touch pads untouched during startup while they calibrate.
+1. Connect the stereo audio output to your mixer, headphones, or other listening equipment. Start with the listening level low.
+2. Power on the synth via USB. Leave the touch pads untouched during startup while they calibrate.
 3. Touch a pad to play. The initial patch routes **Osc 1 → Env 1 → Output**, with the keyboard controlling Osc 1 pitch and triggering Env 1.
 4. Adjust the listening level on your mixer or amplifier. 
 5. Hold the encoder button for about a second to open or leave the preset browser.
+6. The volume level can be adjusted using dial 4, the level control, when the preset browser is open.
 
 At startup, the initial connections; keyboard-to-oscillator, keyboard-to-envelope and oscillator-to-envelope are at 100%. Env 1 → Output starts at 25%. The initial patch is a starting point: change its connections and controls to make your own sound.
 
@@ -98,6 +99,10 @@ To make the cutoff follow an envelope, connect **Env B → Filter 1**, raise its
 Select an Output destination to access delay time, delay level/feedback and reverb. The delay uses a stereo ping-pong pattern before the stereo reverb. The time dial spans approximately 31 ms to 4.5 seconds; at long settings the opposite-channel repeat can take several seconds to arrive. Delay level and feedback share one dial. Turn it down for a dry signal or up for more echoes and repeats. The third dial adds reverb.
 
 ## Presets
+
+While dial 4 changes master volume, the title shows **VOL XXXX** (0000–1024). After 0.5 seconds without a volume change, **PRESETS** returns. This also works in the preset action dialog.
+
+While the preset browser or its action dialog is open, dial 4 controls master volume from mute to unity. It uses pickup at the current volume. The encoder navigates presets and actions; holding and turning it no longer changes volume. Returning to the matrix restores dial 4's connection-level control.
 
 Press and hold the encoder button for about a second to open or leave the preset browser. Turn to select a factory or user slot, then press to open its actions. Choose **LOAD** to recall it; user slots also offer **SAVE**. Choose **EXIT** to return to the browser, and hold the button again to return to the matrix.
 
