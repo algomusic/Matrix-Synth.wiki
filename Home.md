@@ -1,6 +1,6 @@
 # Matrix Synth User Manual
 
-Matrix Synth is a digital synthesizer that runs on the sProject PCB powered by an ESP32 microcontroller. It is inspired by the EMS VCS3 in synthesis archecture, use of a grid matrix for patching, and a somewhat gritty sound. It has three oscillators, two filters, two envelopes, delay and reverb. A virtual patch matrix lets you choose how these elements interact. Connections can be either audio signal or modulation amount, and some matrix cells have special control functions (see the table below). You can play it using the seven touch pads on the sProject PCB or with a MIDI keyboard. Via MIDI it will respond to aftertouch, pitch and mod wheel controls.
+Matrix Synth is a digital synthesizer that runs on the sProject PCB powered by an ESP32 microcontroller. The EMS VCS3 inspired its synthesis architecture, use of a grid matrix for patching, and somewhat gritty sound. It has three oscillators, two filters, two envelopes, delay and reverb. A virtual patch matrix lets you choose how these elements interact. Connections can carry either audio signals or modulation amounts, and some matrix cells have special control functions (see the table below). You can play it using the seven touch pads on the sProject PCB or with a MIDI keyboard. Via MIDI it will respond to aftertouch, pitch and mod wheel controls.
 
 ## Getting started
 
@@ -27,7 +27,7 @@ Turn the encoder to move the source/destination selection within the matrix. Cli
 
 When both are active, the selected A or B connection determines which level dial 4 changes; the other connection remains active. Double-clicking also disconnects the cell. Adjusting the level of a disconnected cell switches it to an A connection. Existing presets can contain A-only, B-only or A+B connections.
 
-The matrix cursor updates while you turn. The element names and parameter bars for the current source and destination are displayed at either the bootom or top of the display and update after movement pauses briefly. The displayed process abbreviations shown between source and destination parmeters, e.g. PI for Pitch, are a guide to the current connection's funtion; consult the table below for the various cell behaviours.
+The matrix cursor updates while you turn. The element names and parameter bars for the current source and destination are displayed at either the bottom or top of the display and update after movement pauses briefly. The displayed process abbreviations shown between source and destination parameters, e.g., PI for Pitch, are a guide to the current connection's function; consult the table below for the various cell behaviours.
 
 ## The seven dials
 
@@ -39,7 +39,7 @@ The matrix cursor updates while you turn. The element names and parameter bars f
 
 The dials use **pickup**: when you select another element or load a preset, turn a dial through its stored setting before it takes control. This prevents a parameter from jumping to the dial's physical position. If a dial appears inactive, turn it slowly through its range until the parameter moves.
 
-At Filter-to-Filter cells, the column selects the source filter for dials 1–3: Filter 1 or Filter 2. A routes that source into Filter 1; B routes it into Filter 2. Dials 5–7 and their destination bars edit that receiving filter. Thus Filter → Filter 2 with A focus displays Filter 2 → Filter 1. At other destinations, the Filter source uses A/B focus to select Filter 1/2.
+At Filter-to-Filter cells, the column selects the source filter for dials 1–3: Filter 1 or Filter 2. A routes that source into Filter 1; B routes it into Filter 2. Dials 5–7 edit the destination parameters of the receiving filter. Thus, Filter → Filter 2 with A focus displays Filter 2 → Filter 1. At other destinations, the Filter source uses A/B focus to select Filter 1/2.
 
 | Element | Parameter 1 | Parameter 2 | Parameter 3 |
 |---|---|---|---|
@@ -50,7 +50,7 @@ At Filter-to-Filter cells, the column selects the source filter for dials 1–3:
 | X or Y | Value | Response curve | Automation |
 | Output | Delay time | Delay level and feedback | Reverb level |
 
-When the Filter or Env row is selected, the active A/B focus determines which instance's source parameters are shown where applicable. Filter type moves between low-pass, band-pass and high-pass responses. The shared decay/release dial sets both times using a curve that gives finer control at short times. Modulation and the envelope's small release variation can change the actual duration.
+When the Filter or Env row is selected, the active A/B focus determines which instance's source parameters are shown where applicable. Filter type moves between low-pass, band-pass and high-pass responses. The shared decay/release dial sets both decay and release times using a curve that gives finer control at short times. Modulation and the envelope's small release variation can change the actual duration.
 
 ## Connection table
 
@@ -73,7 +73,7 @@ Each cell is **A / B**. A dash means no implemented effect. **In** = audio input
 
 - **Keyboard pitch:** An A connection to an oscillator controls how strongly its pitch tracks the keyboard. Full level tracks the selected note; lower levels reduce the tracking.
 - **Envelope gates:** Keyboard A → Env 1 or Env 2 triggers the matching envelope. Its connection level also sets the envelope's maximum level. Keyboard B can add MIDI velocity response when the A gate is connected.
-- **Oscillator modulation:** At audio frequencies, oscillator A connections to oscillators use phase modulation. Below 20 Hz, a connection to a *different* oscillator instead modulates its pitch by up to ±72 semitones at full level. Self-connections keep their phase-modulation behavior.
+- **Oscillator modulation:** At audio frequencies, oscillator A connections to oscillators use phase (frequency) modulation. Below 20 Hz, a connection to a *different* oscillator slowly modulates its pitch by up to ±72 semitones at full level. Self-connections keep their phase-modulation behaviour.
 - **Envelope pitch:** Env A → Osc 1/2/3 raises pitch following Env 1, by up to 96 semitones at full level. The level response is gentle at low settings.
 - **Env 2 pitch tracking:** An oscillator's B connection to Env 2 enables that oscillator to follow Env 2's pitch curve. Keyboard B → Env 2 sets the depth; the oscillator's B connection enables the route.
 - **Filters:** Connect an audio source to a filter destination, then connect the Filter source row to Output. Filter A normally selects Filter 1 and B selects Filter 2; the two filter destination columns also provide the feedback and cross-routing shown in the table.
@@ -87,12 +87,12 @@ Each cell is **A / B**. A dash means no implemented effect. **In** = audio input
 Starting from the initial patch:
 
 1. Select **Osc 1 → Env 1** and disconnect it.
-2. Connect **Osc 1 A → Filter 1** and raise its level with dial 4.
-3. Connect **Filter A → Env 1** and raise its level.
-4. Keep **Keyboard A → Env 1** to trigger the envelope and **Env A → Output** connected.
+2. Connect **Osc 1 via A (circle) → Filter 1** and raise its level with dial 4.
+3. Connect **Filter via A (circle) → Env 1** and raise its level.
+4. Keep **Keyboard via A (circle) → Env 1** to trigger the envelope and **Env via A (circle) → Output** connected.
 5. Play a touch pad while adjusting Filter 1 cutoff, resonance and type with its three parameter dials.
 
-To make the cutoff follow an envelope, connect **Env B → Filter 1**, raise its level, and set Env 1's attack, sustain and decay/release. For Filter 2 use Env B → Filter 2 and Env 2. The keyboard-to-envelope connection must be active to trigger it from the pads. A connections carry envelope-processed audio into the matching filter.
+To make the cutoff follow an envelope, connect **Env via B (diamond) → Filter 1**, raise its level, and set Env 1's attack, sustain and decay/release. For Filter 2 use Env via B (diamond) → Filter 2 and Env 2. The keyboard-to-envelope connection must be active to trigger it from the pads. A (circle) connections carry envelope-processed audio into the matching filter.
 
 ## Delay and reverb
 
