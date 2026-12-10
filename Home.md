@@ -1,8 +1,6 @@
 # Matrix Synth User Manual
 
-Matrix Synth is a digital synthesizer inspired by the EMS VCS3. It has three oscillators, two filters, two envelopes, delay and reverb. A patch matrix lets you choose how these elements interact. You can play it using the seven touch pads or a MIDI keyboard on the OnBoard sProject PCB.
-
-This manual describes the current Matrix Synth sketch. Some matrix cells have special control functions, and a few displayed functions are not yet implemented.
+Matrix Synth is a digital synthesizer that runs on the sProject PCB powered by the ESP32 microcontroller. It is inspired by the EMS VCS3 in synthesis archecture, use of a grid matrix for patching, and a somewhat gritty sound. It has three oscillators, two filters, two envelopes, delay and reverb. A virtual patch matrix lets you choose how these elements interact. Connections can be either audio signal or modulation amount and some matrix cells have special control functions (see the table below). You can play it using the seven touch pads on ht e sProject PCB or with a MIDI keyboard. Via MIDI it will respond to aftertouch, pitch and mod wheel controls.
 
 ## Getting started
 
@@ -12,23 +10,23 @@ This manual describes the current Matrix Synth sketch. Some matrix cells have sp
 4. Adjust the listening level on your mixer or amplifier. 
 5. Hold the encoder button for about a second to open or leave the preset browser.
 
-The initial keyboard-to-oscillator, keyboard-to-envelope and oscillator-to-envelope connections are at 100%. Env 1 → Output starts at 25%. The initial patch is a starting point: change its connections and controls to make your own sound.
+At startup, the initial connections; keyboard-to-oscillator, keyboard-to-envelope and oscillator-to-envelope are at 100%. Env 1 → Output starts at 25%. The initial patch is a starting point: change its connections and controls to make your own sound.
 
 ## Understanding the matrix
 
-The display shows an 8 × 8 matrix. **Rows are sources** and **columns are destinations**. Select a cell where a source row and destination column meet. For example, selecting the Osc 1 row and Filter 1 column lets you connect Osc 1 to Filter 1.
+The display shows an 8 × 8 matrix. **Rows are sources** and **columns are destinations**. Select a cell where a source row and destination column meet by rotating the central encoder. For example, selecting the Osc 1 row and Filter 1 column lets you connect Osc 1 to Filter 1.
 
-Each cell can have two independent connections, **A** (circle) and **B** (diamond). Their meanings depend on the source and destination. Each connection has its own level, set with dial 4. A connection at zero contributes no signal or modulation even if its symbol is present.
+Each cell can have two independent connections, **A** (circle) and **B** (diamond). Their meanings depend on the source and destination. Click the encoder to toggle between connections. Each connection has its own level, set with dial 4, which shows visually by filling in the connection shape. A connection at zero level contributes no signal or modulation even if its symbol is present.
 
 Turn the encoder to move the source/destination selection within the matrix. Click it to cycle the selected cell through these states:
 
-1. Both A and B active, with A selected for editing.
-2. Both active, with B selected for editing.
+1. Both A and B active, with A (circle) selected for editing.
+2. Both active, with B (diamond) selected for editing.
 3. Disconnected.
 
-When both are active, the selected A or B determines which level dial 4 changes; the other connection remains active. Double-clicking also disconnects the cell. Existing presets can contain A-only or B-only connections.
+When both are active, the selected A or B connection determines which level dial 4 changes; the other connection remains active. Double-clicking also disconnects the cell. Adjusting the level of a disconnected cell switches it to an A connection. Existing presets can contain A-only, B-only or A+B connections.
 
-The matrix cursor updates while you turn. The element names and parameter bars update after movement pauses briefly. The displayed process abbreviations, e.g. PI for Pitch, are a guide; consult the table below for the current behavior.
+The matrix cursor updates while you turn. The element names and parameter bars for the current source and destination are displayed at either the bootom or top of the display and update after movement pauses briefly. The displayed process abbreviations shown between source and destination parmeters, e.g. PI for Pitch, are a guide to the current connection's funtion; consult the table below for the various cell behaviours.
 
 ## The seven dials
 
@@ -55,6 +53,8 @@ When the Filter or Env row is selected, the active A/B focus determines which in
 
 ## Connection table
 
+The envelope attack dial uses a cubic response for finer control of short attacks and reaches the same 5-second maximum. Halfway gives approximately 625 ms. Existing presets retain their dial positions, so intermediate attack times become shorter under this curve.
+
 Each cell is **A / B**. A dash means no implemented effect. **In** = audio input, **PM** = phase modulation, **RM** = ring modulation, **WS** = waveshaping, **WF** = wavefolding, **CF** = cutoff follow/modulation, **PT** = pitch tracking, **AT** = aftertouch, **MW** = mod wheel, **Vel** = velocity, **Expr** = expression, **D/R** = decay/release. F1/F2 and E1/E2 mean Filter 1/2 and Env 1/2. See the details below for special routes.
 
 | From ↓ / To → | Osc 1 | Osc 2 | Osc 3 | Filt 1 | Filt 2 | Env 1 | Env 2 | Out |
@@ -77,6 +77,7 @@ Each cell is **A / B**. A dash means no implemented effect. **In** = audio input
 - **Env 2 pitch tracking:** An oscillator's B connection to Env 2 enables that oscillator to follow Env 2's pitch curve. Keyboard B → Env 2 sets the depth; the oscillator's B connection enables the route.
 - **Filters:** Connect an audio source to a filter destination, then connect the Filter source row to Output. Filter A normally selects Filter 1 and B selects Filter 2; the two filter destination columns also provide the feedback and cross-routing shown in the table.
 - **Envelope-to-filter routing:** A feeds Env 1 audio into Filter 1 and Env 2 audio into Filter 2. B makes Filter 1 cutoff follow Env 1 and Filter 2 cutoff follow Env 2. Each connection has its own level.
+- **Envelope source controls at filters:** For both A and B, dials 1–3 and the source panel edit Env 1 at Filter 1 and Env 2 at Filter 2. Dials 5–7 edit the destination filter.
 - **X and Y:** The sketch provides on-screen value, curve and automation controls. A physical joystick ADC input is not configured in this version.
 - **Output B controls:** Osc 1 B changes delay time, Osc 2 B changes output amplitude, Osc 3 B pans, Keyboard B controls expression gain, and Y B changes the reverb return. These are control routes rather than additional audio inputs.
 
