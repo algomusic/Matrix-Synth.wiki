@@ -29,7 +29,7 @@ When both are active, the selected A or B connection determines which level dial
 
 The matrix cursor updates while you turn. The element names and parameter bars for the current source and destination are displayed at either the bottom or top of the display and update after movement pauses briefly. The displayed process abbreviations shown between source and destination parameters, e.g., PI for Pitch, are a guide to the current connection's function; consult the table below for the various cell behaviours.
 
-The matrix allows flexible patching, which can result in multiple signals sent to the same location, so care is required around gain staging to manage distortion or excessive modulation ranges.
+The matrix allows flexible patching which can result in multiple signals sent to the same location, so care is required around gain staging to manage distortion or excessive modulation ranges.
 
 ## The seven dials
 
@@ -41,7 +41,17 @@ The matrix allows flexible patching, which can result in multiple signals sent t
 
 The dials use **pickup**: when you select another element or load a preset, turn a dial through its stored setting before it takes control. This prevents a parameter from jumping to the dial's physical position. If a dial appears inactive, turn it slowly through its range until the parameter moves.
 
-At Filter-to-Filter cells, the column selects the source filter for dials 1–3: Filter 1 or Filter 2. A routes that source into Filter 1; B routes it into Filter 2. Dials 5–7 edit the destination parameters of the receiving filter. Thus, Filter → Filter 2 with A focus displays Filter 2 → Filter 1. At other destinations, the Filter source uses A/B focus to select Filter 1/2.
+Turning a parameter dial updates its individual level bar. Keyboard Octave,
+Key and Scale edits also retune the current touch note, without clearing and
+redrawing the source/destination panel. Full panels redraw when selection or
+the control layout changes.
+
+At Filter-to-Filter cells, the column selects the source filter for dials 1–3: Filter 1 or Filter 2. A routes that source into Filter 1; B routes it into Filter 2. Dials 5–7 and their destination bars edit that receiving filter. Thus Filter → Filter 2 with A focus displays Filter 2 → Filter 1. At other destinations, the Filter source uses A/B focus to select Filter 1/2.
+
+For Filter → Env 2, A carries Filter 1 audio and B carries Filter 2 audio into
+Env 2. A B-only connection shows FLT 2 and its source dials edit Filter 2,
+including after preset loading; A+B follows the selected A/B focus. The title,
+parameter bars and pickup banks all identify the same source filter.
 
 | Element | Parameter 1 | Parameter 2 | Parameter 3 |
 |---|---|---|---|
@@ -53,6 +63,11 @@ At Filter-to-Filter cells, the column selects the source filter for dials 1–3:
 | Output | Delay time | Delay level and feedback | Reverb level |
 
 When the Filter or Env row is selected, the active A/B focus determines which instance's source parameters are shown where applicable. Filter type moves between low-pass, band-pass and high-pass responses. The shared decay/release dial sets both decay and release times using a curve that gives finer control at short times. Modulation and the envelope's small release variation can change the actual duration.
+
+The envelope source title identifies the edited instance as ENV 1 or ENV 2.
+For Env → oscillator cells, A shows ENV 1 and B shows ENV 2. Filter destinations
+retain their matching envelope selection: Filter 1 shows ENV 1 and Filter 2
+shows ENV 2 under either A/B focus.
 
 ## Connection table
 
@@ -74,6 +89,12 @@ Each cell is **A / B**. A dash means no implemented effect. **In** = audio input
 ### Important details
 
 - **Keyboard pitch:** An A connection to an oscillator controls how strongly its pitch tracks the keyboard. Full level tracks the selected note; lower levels reduce the tracking.
+- **Envelope pitch and FM:** Env A → oscillator adds the Env 1 pitch contour;
+  level zero adds no pitch offset and leaves oscillator-to-oscillator FM intact.
+  A connected Env B → Osc 1 makes incoming FM depth follow the Env 2 curve;
+  its nonzero connection level sets the maximum depth. While B level is nonzero,
+  zero envelope means no FM. B level zero or a disconnected B route bypasses
+  envelope FM control, preserving ordinary FM alongside Env A pitch following.
 - **Envelope gates:** Keyboard A → Env 1 or Env 2 triggers the matching envelope. Its connection level also sets the envelope's maximum level. Keyboard B can add MIDI velocity response when the A gate is connected.
 - **Oscillator modulation:** At audio frequencies, oscillator A connections to oscillators use phase (frequency) modulation. Below 20 Hz, a connection to a *different* oscillator slowly modulates its pitch by up to ±72 semitones at full level. Self-connections keep their phase-modulation behaviour.
 - **Envelope pitch:** Env A → Osc 1/2/3 raises pitch following Env 1, by up to 96 semitones at full level. The level response is gentle at low settings.
@@ -107,6 +128,8 @@ While dial 4 changes master volume, the title shows **VOL XXXX** (0000–1024). 
 While the preset browser or its action dialog is open, dial 4 controls master volume from mute to unity. It uses pickup at the current volume. The encoder navigates presets and actions; holding and turning it no longer changes volume. Returning to the matrix restores dial 4's connection-level control.
 
 Press and hold the encoder button for about a second to open or leave the preset browser. Turn to select a factory or user slot, then press to open its actions. Choose **LOAD** to recall it; user slots also offer **SAVE**. Choose **EXIT** to return to the browser, and hold the button again to return to the matrix.
+
+The last factory entry is **Random**. Select it and click to generate and load a fresh patch immediately; click again for another. 
 
 On load, the synth mutes briefly. Loading changes the parameter values and matrix connections, so dials may need to pass through their recalled values before they respond.
 
